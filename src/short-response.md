@@ -51,7 +51,7 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ## Response 1
 
----
+This code shows ***polymorphism*** because both the `Circle` and `Square` classes share the same method name, `getArea()`, but each one has its own version of that method. Even though the `shapes` array holds different kinds of shapes, they all respond to `getArea()` in their own way. We don’t need to check if a shape is a circle or a square, because each object knows how to run its own `getArea()` function. This is possible because both subclasses inherit from `Shape` and override the same method. This is an example of ***polymorphism*** which means different objects using the same interface in different ways.
 
 ## Prompt 2
 
@@ -111,3 +111,36 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+### Inheritance and Polymorphism
+To make this code use ***inheritance*** and ***polymorphism***, I would have the `Song` and `Podcast` classes **extend** the `Media` class. Each subclass would still have its own constructor but override the `play()` method instead of making new ones like `playSong()` or `playPodcast()`. That way, all media types share the same method name but act differently based on what they are.
+#### Example:
+```js
+class Song extends Media {
+  constructor(title, artist) {
+    super(title);
+    this.artist = artist;
+  }
+  play() {
+    return `♪ Playing "${this.title}" by ${this.artist}`;
+  }
+}
+
+class Podcast extends Media {
+  constructor(title, host) {
+    super(title);
+    this.host = host;
+  }
+  play() {
+    return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
+  }
+}
+```
+#### Simplified loop:
+```js
+playlist.forEach(item => console.log(item.play()));
+```
+
+Now, we don’t need `if` or `else` statements, because each class knows how to play itself.
+If we added a new `Video` class, we’d just make it extend `Media` and add its own `play()` method. With the new design, we wouldn’t have to touch the loop at all, it would just work. In the old version, we’d have to add another `if` statement every time we made a new media type.
+
